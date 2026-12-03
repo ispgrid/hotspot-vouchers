@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ $sheet->direction }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -30,6 +30,7 @@
         @if ($sheet->logo !== null)
             {{-- The logo goes into the page once, here, not once per card. --}}
             .logo { width: 22mm; height: 6mm; background: url("{{ $sheet->logo }}") no-repeat left center / contain; }
+            [dir="rtl"] .logo { background-position: right center; }
         @endif
         @if ($sheet->band !== null)
             .band { background: {{ $sheet->band }}; color: {{ $sheet->bandText }}; padding: 0.6mm 1.5mm; border-radius: 1mm; }
@@ -40,36 +41,36 @@
 <body>
     <div class="bar">
         <button type="button" onclick="window.print()">{{ __('Print') }}</button>
-        <span>{{ trans_choice(':count card|:count cards', count($sheet->cards)) }}, {{ $sheet->planName }}</span>
+        <span>{{ trans_choice(':count card|:count cards', count($sheet->cards)) }}, <bdi>{{ $sheet->planName }}</bdi></span>
     </div>
     <div class="sheet">
         @foreach ($sheet->cards as $card)
             <div @class(['card', 'tight' => ! $sheet->pin && $sheet->footer !== []])>
                 <div class="text">
-                    <div @class(['title', 'band' => $sheet->band !== null])>{{ $sheet->title }}</div>
+                    <div @class(['title', 'band' => $sheet->band !== null])><bdi>{{ $sheet->title }}</bdi></div>
                     @if ($sheet->showPlan && $sheet->showPrice)
-                        <div class="muted">{{ $sheet->planName }}, {{ $sheet->price }}</div>
+                        <div class="muted"><bdi>{{ $sheet->planName }}</bdi>, <bdi>{{ $sheet->price }}</bdi></div>
                     @elseif ($sheet->showPlan)
-                        <div class="muted">{{ $sheet->planName }}</div>
+                        <div class="muted"><bdi>{{ $sheet->planName }}</bdi></div>
                     @elseif ($sheet->showPrice)
-                        <div class="muted">{{ $sheet->price }}</div>
+                        <div class="muted"><bdi>{{ $sheet->price }}</bdi></div>
                     @endif
                     @if ($sheet->showValidity)
-                        <div class="muted">{{ $sheet->validity }}</div>
+                        <div class="muted"><bdi>{{ $sheet->validity }}</bdi></div>
                     @endif
                     @if ($sheet->pin)
                         <div class="label">{{ __('PIN') }}</div>
-                        <div class="code">{{ $card['code'] }}</div>
+                        <div class="code"><bdi>{{ $card['code'] }}</bdi></div>
                     @else
                         <div class="label">{{ __('Username') }}</div>
-                        <div class="code">{{ $card['code'] }}</div>
+                        <div class="code"><bdi>{{ $card['code'] }}</bdi></div>
                         <div class="label">{{ __('Password') }}</div>
-                        <div class="code">{{ $card['password'] }}</div>
+                        <div class="code"><bdi>{{ $card['password'] }}</bdi></div>
                     @endif
                     @if ($sheet->footer !== [])
                         <div class="footer">
                             @foreach ($sheet->footer as $line)
-                                <div>{{ $line }}</div>
+                                <div><bdi>{{ $line }}</bdi></div>
                             @endforeach
                         </div>
                     @endif
