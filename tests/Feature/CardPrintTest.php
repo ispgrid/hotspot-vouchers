@@ -203,3 +203,15 @@ it('shows no print list to staff without Print and export vouchers', function ()
 
     Livewire::test('vouchers::batch', ['batch' => $batch->id])->assertOk()->assertDontSee(__('A4, 21 cards'));
 });
+
+it('prints right to left in a right-to-left panel language, with the codes kept in order', function (string $locale, string $direction) {
+    config(['app.locales' => ['en' => 'English', 'ar' => 'العربية'], 'app.rtl_locales' => ['ar']]);
+    $this->actingAs(User::factory()->create(['locale' => $locale]));
+    $batch = voucherBatch(1);
+    $code = Voucher::query()->value('code');
+
+    $this->get(route('vouchers.batches.print', $batch->id))
+        ->assertOk()
+        ->assertSee('dir="'.$direction.'"', false)
+        ->assertSee("<bdi>{$code}</bdi>", false);
+})->with([['ar', 'rtl'], ['en', 'ltr']]);

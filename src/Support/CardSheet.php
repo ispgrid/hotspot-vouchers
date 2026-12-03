@@ -5,7 +5,8 @@ namespace Ispgrid\HotspotVouchers\Support;
 /**
  * Everything a card layout draws, passed to its view as `$sheet`. All of it is plain text to print with `{{ }}`,
  * except each card's `qr`, an SVG this add-on makes itself (null when QR codes are off or there is no login address).
- * The logo is a data URI or null; put it in the page once (a CSS class), not once per card.
+ * The logo is a data URI or null; put it in the page once (a CSS class), not once per card. `direction` is "rtl" when
+ * the panel language is written right to left: put it on `<html dir>`, and wrap names, prices and codes in `<bdi>`.
  */
 final readonly class CardSheet
 {
@@ -29,5 +30,6 @@ final readonly class CardSheet
         public string $validity,
         public bool $pin,
         public array $cards,
+        public string $direction = 'ltr',
     ) {}
 }

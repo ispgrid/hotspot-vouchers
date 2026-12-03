@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ $sheet->direction }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -28,7 +28,7 @@
 <body>
     <div class="bar">
         <button type="button" onclick="window.print()">{{ __('Print') }}</button>
-        <span>{{ trans_choice(':count card|:count cards', count($sheet->cards)) }}, {{ $sheet->planName }}</span>
+        <span>{{ trans_choice(':count card|:count cards', count($sheet->cards)) }}, <bdi>{{ $sheet->planName }}</bdi></span>
     </div>
     <div class="roll">
         @foreach ($sheet->cards as $card)
@@ -36,27 +36,27 @@
                 @if ($sheet->logo !== null)
                     <div class="logo"></div>
                 @endif
-                <div class="title">{{ $sheet->title }}</div>
+                <div class="title"><bdi>{{ $sheet->title }}</bdi></div>
                 @if ($sheet->showPlan)
-                    <div>{{ $sheet->planName }}</div>
+                    <div><bdi>{{ $sheet->planName }}</bdi></div>
                 @endif
                 @if ($sheet->showPrice || $sheet->showValidity)
-                    <div>{{ implode(', ', array_filter([$sheet->showPrice ? $sheet->price : '', $sheet->showValidity ? $sheet->validity : ''])) }}</div>
+                    <div>@if ($sheet->showPrice)<bdi>{{ $sheet->price }}</bdi>@endif{{ $sheet->showPrice && $sheet->showValidity ? ', ' : '' }}@if ($sheet->showValidity)<bdi>{{ $sheet->validity }}</bdi>@endif</div>
                 @endif
                 @if ($sheet->pin)
                     <div class="label">{{ __('PIN') }}</div>
-                    <div class="code">{{ $card['code'] }}</div>
+                    <div class="code"><bdi>{{ $card['code'] }}</bdi></div>
                 @else
                     <div class="label">{{ __('Username') }}</div>
-                    <div class="code">{{ $card['code'] }}</div>
+                    <div class="code"><bdi>{{ $card['code'] }}</bdi></div>
                     <div class="label">{{ __('Password') }}</div>
-                    <div class="code">{{ $card['password'] }}</div>
+                    <div class="code"><bdi>{{ $card['password'] }}</bdi></div>
                 @endif
                 @if ($card['qr'] !== null)
                     <div class="qr">{!! $card['qr'] !!}</div>
                 @endif
                 @foreach ($sheet->footer as $line)
-                    <div class="footer">{{ $line }}</div>
+                    <div class="footer"><bdi>{{ $line }}</bdi></div>
                 @endforeach
             </div>
         @endforeach

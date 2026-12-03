@@ -60,6 +60,7 @@ final class CardsController
                 'password' => $card['password'],
                 'qr' => self::qr($loginUrl, $card['code'], $card['password'] ?? $card['code']),
             ], $cards),
+            direction: in_array(app()->getLocale(), (array) config('app.rtl_locales'), true) ? 'rtl' : 'ltr',
         )]);
     }
 
